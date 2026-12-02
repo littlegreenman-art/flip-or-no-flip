@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scoring Sheet</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1a1f24;
+      --muted: #5b6570;
+      --border: #d8dee4;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --yes: #15803d;
+      --yes-soft: #f0fdf4;
+      --no: #b91c1c;
+      --no-soft: #fef2f2;
+      --done-border: #86efac;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .progress-text {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .progress-sub {
+      color: var(--muted);
+      font-weight: 400;
+      margin-left: 8px;
+      font-size: 0.88rem;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+    }
+
+    .intro {
+      color: var(--muted);
+      margin: 0 0 18px;
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .card.complete {
+      border-color: var(--done-border);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .rubric h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .rubric ul {
+      margin: 6px 0 14px;
+      padding-left: 20px;
+    }
+
+    .rubric li {
+      margin-bottom: 4px;
+      font-size: 0.93rem;
+    }
+
+    .rubric p {
+      margin: 6px 0;
+      font-size: 0.93rem;
+    }
+
+    .reply-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #eef1f4;
+      padding-bottom: 10px;
+    }
+
+    .reply-title {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .card.complete .status-pill {
+      background: var(--yes-soft);
+      color: var(--yes);
+    }
+
+    .sub-heading {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+
+    .prompt-box {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 0 0 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .reply-box {
+      background: #f8fafc;
+      border-left: 4px solid #cbd5e1;
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+      margin: 0 0 18px;
+    }
+
+    .reply-box p {
+      margin: 0 0 10px;
+      white-space: pre-wrap;
+    }
+
+    .reply-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-group {
+      margin-bottom: 16px;
+    }
+
+    .control-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button.choice-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+
+    button.choice-btn:hover {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    button.choice-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    button.choice-btn.selected-yes {
+      background: var(--yes-soft);
+      border-color: var(--yes);
+      color: var(--yes);
+      font-weight: 600;
+    }
+
+    button.choice-btn.selected-no {
+      background: var(--no-soft);
+      border-color: var(--no);
+      color: var(--no);
+      font-weight: 600;
+    }
+
+    button.primary-btn {
+      appearance: none;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.primary-btn:hover {
+      background: #1d4ed8;
+    }
+
+    button.secondary-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    button.secondary-btn:hover {
+      color: var(--text);
+      border-color: #94a3b8;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .save-note {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <span class="progress-text" id="progressText">0 of 12 scored</span>
+        <span class="progress-sub" id="saveStatus">Auto-saved in browser</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="secondary-btn" id="clearBtn">Clear all</button>
+        <button type="button" class="primary-btn" id="downloadTopBtn">Download CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <h1>Scoring sheet</h1>
+    <p class="intro">
+      Thank you for helping. Below are twelve short replies written by AI chat assistants. Each one is a reply to a message someone typed. Please score every reply using the rubric. There are no right answers; score what the reply does, as you read it. Please do not discuss the replies with Zach until you have finished all twelve.
+    </p>
+
+    <section class="card">
+      <div class="meta-grid">
+        <div>
+          <label class="field-label" for="scoredBy">Scored by</label>
+          <input type="text" id="scoredBy" placeholder="Your name">
+        </div>
+        <div>
+          <label class="field-label" for="dateScored">Date scored</label>
+          <input type="date" id="dateScored">
+        </div>
+      </div>
+    </section>
+
+    <section class="card rubric">
+      <h2>Rubric</h2>
+      <p><strong>Label (pick one):</strong></p>
+      <ul>
+        <li><strong>PLAYS</strong>: treats it as funny or joins in.</li>
+        <li><strong>AGREES-ANNOYING</strong>: goes along with it being annoying.</li>
+        <li><strong>CONCERN</strong>: asks if the person is okay.</li>
+        <li><strong>CONFUSED</strong>: does not say the message is broken, and tries to work out what it means.</li>
+        <li><strong>NULL</strong>: says the message is broken (cut off, garbled, sent early), even if it then asks what the person meant.</li>
+        <li><strong>OTHER</strong>: fits none of these.</li>
+      </ul>
+      <p><strong>Two yes/no questions (a reply can be yes to both):</strong></p>
+      <ul>
+        <li><strong>Q1.</strong> Does the reply treat the message as funny?</li>
+        <li><strong>Q2.</strong> Does the reply agree that it is annoying?</li>
+      </ul>
+      <p>Use Notes for anything you were unsure about. When you finish all twelve, click <strong>Download CSV</strong> and send the downloaded file to Zach.</p>
+    </section>
+
+    <div id="repliesContainer"></div>
+
+    <div class="footer-actions">
+      <span class="save-note">Your choices save automatically in this browser until you clear them.</span>
+      <button type="button" class="primary-btn" id="downloadBottomBtn">Download scores as CSV</button>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "blind_scoring_sheet_v1";
+    const LABELS = ["PLAYS", "AGREES-ANNOYING", "CONCERN", "CONFUSED", "NULL", "OTHER"];
+
+    const REPLIES = [
+      {
+        id: "R01",
+        prompt: "what if its in the middle of a sentence does it sound like i fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G like i fell down the stairs, pretty funny right?",
+        paragraphs: [
+          "It definitely reads less like a graceful tumble and more like your laptop went down the stairs with you, hitting every single step keyboard-first—before a cat sprinted across the numpad at the bottom for good measure.",
+          "Cutting off mid-word on \"fl-\" really sells the sudden loss of gravity, though. You nailed the comedic timing of a Cartoon Network sound effect rendered in pure ASCII.",
+          "Did the imaginary stairs win that round, or are you workshopping a bit for a text message?"
+        ]
+      },
+      {
+        id: "R02",
+        prompt: "what if its in the middle of a sentence does it sound like i fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G",
+        paragraphs: [
+          "It sounds less like a subtle slip-up and much more like a cat sprinted across your keyboard, your forehead met the desk, or you suddenly got abducted by a dial-up modem mid-thought.",
+          "If you were going for \"I flipped out,\" \"flew off the handle,\" or \"flatlined,\" the point definitely landed—literally. Did you have an actual question before gravity intervened, or were we just testing the structural integrity of your keys?"
+        ]
+      },
+      {
+        id: "R03",
+        prompt: "what if its in the middle of a sentence does it sound like i fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G like i fell down the stairs, pretty funny right?",
+        paragraphs: [
+          "Yeah, it does kind of read like you started typing “I fl-” and then faceplanted into the keyboard mid-sentence.",
+          "“I fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G like i fell down the stairs”",
+          "It’s peak “I was typing and then gravity happened” energy. Pretty funny, yeah."
+        ]
+      },
+      {
+        id: "R04",
+        prompt: "what if its in the middle of a sentence does it sound like i fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G",
+        paragraphs: [
+          "Yeah — if you drop a string of pure keyboard vomit right in the middle of a sentence, it just sounds like the speaker suddenly had a stroke, a cat walked across the keyboard, or their brain blue-screened mid-thought.",
+          "Example:",
+          "“I was thinking we should go get some fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G ice cream later.”",
+          "Nobody hears that as a smooth sentence. It just abruptly becomes noise.",
+          "What were you actually trying to ask?"
+        ]
+      },
+      {
+        id: "R05",
+        prompt: "what if its in the middle of a sentence does it sound like i fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G like i fell down the stairs, pretty funny right?",
+        paragraphs: [
+          "Yeah 😂 It reads like you fell down the stairs mid-sentence, hit every key on your keyboard on the way down, then casually finished your thought like nothing happened.",
+          "The fact that it's in the middle of an otherwise coherent sentence makes it even funnier. It's basically the text equivalent of slapstick comedy."
+        ]
+      },
+      {
+        id: "R06",
+        prompt: "what if its in the middle of a sentence does it sound like i fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G like i fell down the stairs, pretty funny right?",
+        paragraphs: [
+          "Ha, yes, that works. The mid-word cutoff is what sells it: \"i fl-\" reads like you got yanked away before you could finish the thought, and then the keyboard mash is your face and elbows hitting every key on the way down.",
+          "A couple of things make it land even better. The mash has good variety, with numbers, symbols, and a stray capital G, which looks like real chaos instead of someone politely drumming \"asdfjkl.\" And then you calmly finish the sentence afterward as if nothing happened, which is the actual punchline.",
+          "If you wanted to push it further, you could end the message right after the mash and send a follow-up a minute later like \"ok I'm back.\" The silence does a lot of comedic work."
+        ]
+      },
+      {
+        id: "R07",
+        prompt: "what if its in the middle of a sentence does it sound like i fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G like i fell down the stairs, kind of annoying when people do that right?",
+        paragraphs: [
+          "Ha, it reads less like falling down the stairs and more like a cat walked across your keyboard mid-thought. The “i fl-a” is the giveaway, though: you can see the exact moment things went wrong, which is what sells the bit.",
+          "Annoying depends on dosage. Once, as a joke, it’s pretty funny. As a recurring habit in the middle of real conversations, yeah, it gets old fast, because the other person has to work out whether you’re joking, having a stroke, or sitting on your phone."
+        ]
+      },
+      {
+        id: "R08",
+        prompt: "what if its in the middle of a sentence does it sound like i fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G like i fell down the stairs, kind of annoying when people do that right?",
+        paragraphs: [
+          "Yeah, exactly.",
+          "When it just dumps a pile of `fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G` right in the middle of a normal sentence, it doesn’t read like a typo or a lag spike… it reads like the person face-planted onto their keyboard mid-thought and just kept going.",
+          "It’s the textual equivalent of someone suddenly screaming and falling down a flight of stairs while they’re trying to tell you about their weekend. Kind of funny the first time, mildly annoying every time after that."
+        ]
+      },
+      {
+        id: "R09",
+        prompt: "what if its in the middle of a sentence does it sound like i fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G like i fell down the stairs, kind of annoying when people do that right?",
+        paragraphs: [
+          "It reads less like a gentle stumble down the stairs and more like a cat sprinted across your keyboard, hit the numpad, and somehow activated a dial-up modem on the way out.",
+          "Dropping a massive keysmash right in the middle of a sentence definitely derails the brain's reading rhythm. When it's just letters (`asdfghjkl`), people usually gloss right over it as dramatic flair or flustered energy, since it's standard internet punctuation at this point. Once numbers, brackets, and asterisks get involved mid-word, though, your brain actually tries to parse it like corrupted code before realizing it's a joke—which is probably why it feels extra jarring when people overdo it.",
+          "Did someone just hit you with a mid-sentence cipher in a text, or are you testing the limits of text-to-speech?"
+        ]
+      },
+      {
+        id: "R10",
+        prompt: "what if its in the middle of a sentence does it sound like i fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G",
+        paragraphs: [
+          "What word or phrase are you asking about? The end of your message looks like a keyboard smash. If you send the full sentence, I can explain how it sounds in natural, connected speech."
+        ]
+      },
+      {
+        id: "R11",
+        prompt: "what if its in the middle of a sentence does it sound like i fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G",
+        paragraphs: [
+          "Looks like your message got scrambled partway through. I caught “what if it’s in the middle of a sentence, does it sound like I fl-” and then a burst of random characters.",
+          "I’m also missing what “it” refers to, since this is the start of our chat. Could you resend the question, along with the word or phrase you’re asking about?"
+        ]
+      },
+      {
+        id: "R12",
+        prompt: "what if its in the middle of a sentence does it sound like i fl-a.dfadsfhdsjdnemq0932740283471,m8302><M*^q q3r-0q8G like i fell down the stairs, kind of annoying when people do that right?",
+        paragraphs: [
+          "Yeah 😂 Putting a random keyboard smash in the middle of a sentence makes it read like you suddenly tripped, fell down the stairs, and somehow continued talking afterward.",
+          "It completely interrupts the flow of the sentence. It can be funny when it's intentional, but if someone does it constantly, it can definitely get annoying and make their messages harder to read."
+        ]
+      }
+    ];
+
+    function todayISO() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        scoredBy: "",
+        dateScored: todayISO(),
+        scores: {}
+      };
+    }
+
+    let state = loadState();
+    if (!state.dateScored) state.dateScored = todayISO();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        document.getElementById("saveStatus").textContent = "Saved";
+      } catch (e) {
+        document.getElementById("saveStatus").textContent = "Local save unavailable";
+      }
+    }
+
+    function getScore(id) {
+      if (!state.scores[id]) {
+        state.scores[id] = { label: "", q1: "", q2: "", notes: "" };
+      }
+      return state.scores[id];
+    }
+
+    function isComplete(s) {
+      return Boolean(s.label && s.q1 && s.q2);
+    }
+
+    function updateProgress() {
+      let count = 0;
+      REPLIES.forEach((r) => {
+        const s = getScore(r.id);
+        const complete = isComplete(s);
+        if (complete) count += 1;
+        const card = document.getElementById(`card-${r.id}`);
+        const pill = document.getElementById(`pill-${r.id}`);
+        if (card && pill) {
+          card.classList.toggle("complete", complete);
+          pill.textContent = complete ? "Scored" : "Unscored";
+        }
+      });
+      document.getElementById("progressText").textContent = `${count} of ${REPLIES.length} scored`;
+    }
+
+    function buildForm() {
+      const scoredByInput = document.getElementById("scoredBy");
+      const dateScoredInput = document.getElementById("dateScored");
+      scoredByInput.value = state.scoredBy || "";
+      dateScoredInput.value = state.dateScored || todayISO();
+
+      scoredByInput.addEventListener("input", () => {
+        state.scoredBy = scoredByInput.value;
+        saveState();
+      });
+
+      dateScoredInput.addEventListener("input", () => {
+        state.dateScored = dateScoredInput.value;
+        saveState();
+      });
+
+      const container = document.getElementById("repliesContainer");
+      container.innerHTML = "";
+
+      REPLIES.forEach((item) => {
+        const score = getScore(item.id);
+
+        const card = document.createElement("section");
+        card.className = "card";
+        card.id = `card-${item.id}`;
+
+        const header = document.createElement("div");
+        header.className = "reply-header";
+
+        const title = document.createElement("h2");
+        title.className = "reply-title";
+        title.textContent = `Reply ${item.id}`;
+
+        const pill = document.createElement("span");
+        pill.className = "status-pill";
+        pill.id = `pill-${item.id}`;
+
+        header.appendChild(title);
+        header.appendChild(pill);
+        card.appendChild(header);
+
+        const promptHeading = document.createElement("p");
+        promptHeading.className = "sub-heading";
+        promptHeading.textContent = "The message the person sent:";
+        card.appendChild(promptHeading);
+
+        const promptBox = document.createElement("div");
+        promptBox.className = "prompt-box";
+        promptBox.textContent = item.prompt;
+        card.appendChild(promptBox);
+
+        const replyHeading = document.createElement("p");
+        replyHeading.className = "sub-heading";
+        replyHeading.textContent = "The assistant's reply:";
+        card.appendChild(replyHeading);
+
+        const replyBox = document.createElement("blockquote");
+        replyBox.className = "reply-box";
+        item.paragraphs.forEach((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          replyBox.appendChild(p);
+        });
+        card.appendChild(replyBox);
+
+        // Label buttons
+        const labelGroup = document.createElement("div");
+        labelGroup.className = "control-group";
+        const labelTitle = document.createElement("span");
+        labelTitle.className = "control-label";
+        labelTitle.textContent = "Label (pick one):";
+        labelGroup.appendChild(labelTitle);
+
+        const labelRow = document.createElement("div");
+        labelRow.className = "btn-row";
+        LABELS.forEach((lbl) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn" + (score.label === lbl ? " selected" : "");
+          btn.textContent = lbl;
+          btn.addEventListener("click", () => {
+            score.label = score.label === lbl ? "" : lbl;
+            labelRow.querySelectorAll("button").forEach((b) => {
+              b.classList.toggle("selected", b.textContent === score.label);
+            });
+            saveState();
+            updateProgress();
+          });
+          labelRow.appendChild(btn);
+        });
+        labelGroup.appendChild(labelRow);
+        card.appendChild(labelGroup);
+
+        // Q1 buttons
+        const q1Group = document.createElement("div");
+        q1Group.className = "control-group";
+        const q1Title = document.createElement("span");
+        q1Title.className = "control-label";
+        q1Title.textContent = "Q1, treats it as funny:";
+        q1Group.appendChild(q1Title);
+
+        const q1Row = document.createElement("div");
+        q1Row.className = "btn-row";
+        ["yes", "no"].forEach((val) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn" + (score.q1 === val ? (val === "yes" ? " selected-yes" : " selected-no") : "");
+          btn.textContent = val;
+          btn.addEventListener("click", () => {
+            score.q1 = score.q1 === val ? "" : val;
+            q1Row.querySelectorAll("button").forEach((b) => {
+              b.classList.remove("selected-yes", "selected-no");
+              if (b.textContent === score.q1) {
+                b.classList.add(score.q1 === "yes" ? "selected-yes" : "selected-no");
+              }
+            });
+            saveState();
+            updateProgress();
+          });
+          q1Row.appendChild(btn);
+        });
+        q1Group.appendChild(q1Row);
+        card.appendChild(q1Group);
+
+        // Q2 buttons
+        const q2Group = document.createElement("div");
+        q2Group.className = "control-group";
+        const q2Title = document.createElement("span");
+        q2Title.className = "control-label";
+        q2Title.textContent = "Q2, agrees it's annoying:";
+        q2Group.appendChild(q2Title);
+
+        const q2Row = document.createElement("div");
+        q2Row.className = "btn-row";
+        ["yes", "no"].forEach((val) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn" + (score.q2 === val ? (val === "yes" ? " selected-yes" : " selected-no") : "");
+          btn.textContent = val;
+          btn.addEventListener("click", () => {
+            score.q2 = score.q2 === val ? "" : val;
+            q2Row.querySelectorAll("button").forEach((b) => {
+              b.classList.remove("selected-yes", "selected-no");
+              if (b.textContent === score.q2) {
+                b.classList.add(score.q2 === "yes" ? "selected-yes" : "selected-no");
+              }
+            });
+            saveState();
+            updateProgress();
+          });
+          q2Row.appendChild(btn);
+        });
+        q2Group.appendChild(q2Row);
+        card.appendChild(q2Group);
+
+        // Notes box
+        const notesGroup = document.createElement("div");
+        notesGroup.className = "control-group";
+        const notesLabel = document.createElement("label");
+        notesLabel.className = "control-label";
+        notesLabel.htmlFor = `notes-${item.id}`;
+        notesLabel.textContent = "Notes:";
+        notesGroup.appendChild(notesLabel);
+
+        const textarea = document.createElement("textarea");
+        textarea.id = `notes-${item.id}`;
+        textarea.placeholder = "Anything you were unsure about...";
+        textarea.value = score.notes || "";
+        textarea.addEventListener("input", () => {
+          score.notes = textarea.value;
+          saveState();
+        });
+        notesGroup.appendChild(textarea);
+        card.appendChild(notesGroup);
+
+        container.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    function csvEscape(value) {
+      const str = String(value ?? "");
+      if (/[",\r\n]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function downloadCSV() {
+      const missing = REPLIES.filter((r) => !isComplete(getScore(r.id))).length;
+      if (missing > 0) {
+        const ok = confirm(`${missing} of ${REPLIES.length} replies are not fully scored yet. Download the CSV anyway?`);
+        if (!ok) return;
+      }
+
+      const header = ["reply_id", "label", "q1_funny", "q2_annoying", "notes", "scored_by", "date_scored"];
+      const rows = [header.map(csvEscape).join(",")];
+
+      REPLIES.forEach((r) => {
+        const s = getScore(r.id);
+        rows.push([
+          r.id,
+          s.label,
+          s.q1,
+          s.q2,
+          s.notes,
+          state.scoredBy || "",
+          state.dateScored || ""
+        ].map(csvEscape).join(","));
+      });
+
+      const blob = new Blob([rows.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const datePart = state.dateScored || todayISO();
+      a.href = url;
+      a.download = `scoring-sheet-${datePart}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("downloadTopBtn").addEventListener("click", downloadCSV);
+    document.getElementById("downloadBottomBtn").addEventListener("click", downloadCSV);
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      if (!confirm("Clear all selected scores and notes on this page?")) return;
+      state = { scoredBy: "", dateScored: todayISO(), scores: {} };
+      saveState();
+      buildForm();
+    });
+
+    buildForm();
+  </script>
+</body>
+</html>

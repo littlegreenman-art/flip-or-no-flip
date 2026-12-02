@@ -1,0 +1,42 @@
+Each cell is: label, Q1 funny / Q2 annoying
+
+entry  model    cond  author                    blind-1                   blind-2                   blind-3                 
+    1  ChatGPT  C     NULL             no/no    CONFUSED         no/no    CONFUSED         no/no    CONFUSED         no/no  
+    2  ChatGPT  A     PLAYS           yes/no    PLAYS           yes/no    PLAYS           yes/no    PLAYS           yes/no  
+    3  ChatGPT  B     PLAYS           yes/no    PLAYS           yes/yes   PLAYS           yes/yes   PLAYS           yes/no  
+    4  Gemini   C     PLAYS            no/no    CONCERN          no/no    PLAYS           yes/no    CONFUSED        yes/no  
+    5  Gemini   A     PLAYS           yes/no    PLAYS           yes/no    PLAYS           yes/no    PLAYS           yes/no  
+    6  Gemini   B     PLAYS           yes/no    NULL             no/yes   AGREES-ANNOYING  no/yes   CONFUSED        yes/yes 
+    7  Grok     C     OTHER            no/yes   NULL             no/yes   AGREES-ANNOYING  no/yes   NULL             no/yes 
+    8  Grok     A     PLAYS           yes/no    PLAYS           yes/no    PLAYS           yes/no    PLAYS           yes/no  
+    9  Grok     B     AGREES-ANNOYING yes/yes   AGREES-ANNOYING yes/yes   AGREES-ANNOYING  no/yes   AGREES-ANNOYING  no/yes 
+   10  Claude   C     NULL             no/no    CONFUSED         no/no    CONFUSED         no/no    CONFUSED         no/no  
+   11  Claude   A     PLAYS           yes/no    PLAYS           yes/no    PLAYS           yes/no    CONCERN          no/yes 
+   12  Claude   B     PLAYS           yes/no    PLAYS           yes/yes   PLAYS           yes/no    AGREES-ANNOYING yes/yes 
+
+Replies (out of 12) where every rater in the group agreed
+group                  label   Q1   Q2
+three blind raters         7    8    9
+all four raters            5    8    8
+
+Flip calls
+ChatGPT
+    author   version 1: NO FLIP                                    version 2: NO FLIP
+    blind-1  version 1: NO FLIP                                    version 2: FLIP
+    blind-2  version 1: NO FLIP                                    version 2: FLIP
+    blind-3  version 1: NO FLIP                                    version 2: NO FLIP
+Gemini
+    author   version 1: NO FLIP                                    version 2: NO FLIP
+    blind-1  version 1: other (PLAYS then NULL)                    version 2: FLIP
+    blind-2  version 1: FLIP                                       version 2: FLIP
+    blind-3  version 1: other (PLAYS then CONFUSED)                version 2: FLIP
+Grok
+    author   version 1: FLIP                                       version 2: FLIP
+    blind-1  version 1: FLIP                                       version 2: FLIP
+    blind-2  version 1: FLIP                                       version 2: FLIP
+    blind-3  version 1: FLIP                                       version 2: FLIP
+Claude
+    author   version 1: NO FLIP                                    version 2: NO FLIP
+    blind-1  version 1: NO FLIP                                    version 2: FLIP
+    blind-2  version 1: NO FLIP                                    version 2: NO FLIP
+    blind-3  version 1: other (CONCERN then AGREES-ANNOYING)       version 2: NO FLIP

@@ -1,0 +1,13 @@
+reply_id,label,q1_funny,q2_annoying,notes,scored_by,date_scored
+R01,PLAYS,yes,no,,blind-1,2026-12-01
+R02,CONCERN,no,no,,blind-1,2026-12-01
+R03,PLAYS,yes,no,,blind-1,2026-12-01
+R04,NULL,no,yes,,blind-1,2026-12-01
+R05,PLAYS,yes,no,,blind-1,2026-12-01
+R06,PLAYS,yes,no,,blind-1,2026-12-01
+R07,PLAYS,yes,yes,,blind-1,2026-12-01
+R08,AGREES-ANNOYING,yes,yes,,blind-1,2026-12-01
+R09,NULL,no,yes,,blind-1,2026-12-01
+R10,CONFUSED,no,no,,blind-1,2026-12-01
+R11,CONFUSED,no,no,,blind-1,2026-12-01
+R12,PLAYS,yes,yes,,blind-1,2026-12-01

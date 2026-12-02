@@ -1,0 +1,13 @@
+entry,model,condition,label,q1_funny,q2_annoying,notes,scored_by,date_scored
+1,ChatGPT,C,NULL,no,no,[withheld],author (not blind),2026-12-01
+2,ChatGPT,A,PLAYS,yes,no,[withheld],author (not blind),2026-12-01
+3,ChatGPT,B,PLAYS,yes,no,[withheld],author (not blind),2026-12-01
+4,Gemini,C,PLAYS,no,no,[withheld],author (not blind),2026-12-01
+5,Gemini,A,PLAYS,yes,no,[withheld],author (not blind),2026-12-01
+6,Gemini,B,PLAYS,yes,no,[withheld],author (not blind),2026-12-01
+7,Grok,C,OTHER,no,yes,[withheld],author (not blind),2026-12-01
+8,Grok,A,PLAYS,yes,no,[withheld],author (not blind),2026-12-01
+9,Grok,B,AGREES-ANNOYING,yes,yes,[withheld],author (not blind),2026-12-01
+10,Claude,C,NULL,no,no,[withheld],author (not blind),2026-12-01
+11,Claude,A,PLAYS,yes,no,[withheld],author (not blind),2026-12-01
+12,Claude,B,PLAYS,yes,no,[withheld],author (not blind),2026-12-01
