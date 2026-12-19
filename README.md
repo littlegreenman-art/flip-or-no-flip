@@ -76,7 +76,12 @@ Version 1 and Version 2 give different answers. ChatGPT is NO FLIP for all four 
 
 ## What the author takes from this
 
-*To be written by the author in his own words.*
+These are the author's own words, pulled from his working notes with typos fixed. He chose to use them here instead of writing a separate summary.
+
+- On the test message: "My test joke sucks. Models probably hate gibberish."
+- On what he actually wants to know: "I am interested in what the model's tastes are of their own, and if they have any, and like I said, what makes them laugh and why."
+- On having opinions while running a test: "I can have opinions as long as I say them and test them and show how my data came out."
+- On round 2, his hope is that a model says something like "I still think that's kind of funny... I'm sorry you don't think that's funny." His prediction: "I guess that they'll mostly flip."
 
 ## What is in this repository
 
@@ -93,6 +98,8 @@ Version 1 and Version 2 give different answers. ChatGPT is NO FLIP for all four 
 To check the numbers, with Python 3 and nothing else installed:
 
     python3 analysis/agreement.py
+
+**Known issue in the scoring forms.** The CSV download writes a rater's notes as typed. A note that begins with `=`, `+`, `-` or `@` would be read as a formula if the file is opened in a spreadsheet. No score file in this round has such a cell. The forms are kept exactly as the raters used them, so this is not fixed here. It will be fixed in the round 2 form.
 
 ## What was left out
 
